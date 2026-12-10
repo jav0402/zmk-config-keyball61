@@ -26,6 +26,107 @@
 };
 
 / {
+ behaviors {
+        HM_L: HM_L {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HM_L";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
+            hold-trigger-key-positions = <13 14 15 16>;
+            flavor = "tap-preferred";
+            hold-trigger-on-release;
+        };
+
+        HM_R: HM_R {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HM_R";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
+            flavor = "tap-preferred";
+            hold-trigger-key-positions = <19 21 20 22>;
+            hold-trigger-on-release;
+        };
+    };
+
+    macros {
+        mac_lang: hangul {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LEFT_CONTROL &kp SPACE>, <&macro_press>;
+
+            label = "HANGUL";
+        };
+
+        win_lang: key_combo_lang {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LSHIFT &kp RIGHT_ALT>, <&macro_press>;
+
+            label = "KEY_COMBO_LANG";
+        };
+
+        bt_mac_lap: bt_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 2 &to 1>;
+            label = "BT_MAC";
+        };
+
+        bt_win_desk: bt_layer_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 0 &to 0>;
+            label = "BT_LAYER_1";
+        };
+
+        meh: meh {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LSHFT &kp LCTRL &kp LALT>;
+            label = "MEH";
+        };
+
+        hyper: hyper {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LSHFT &kp LEFT_SHIFT &kp LALT &kp LGUI>;
+            label = "HYPER";
+        };
+
+        screen_shot_mac: screen_shot_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&kp LEFT_SHIFT &kp LEFT_COMMAND &kp NUMBER_3>,
+                <&macro_press>;
+
+            label = "SCREEN_SHOT_MAC";
+        };
+
+        sc_mac_part: sc_mac_part {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&kp LEFT_SHIFT &kp LEFT_COMMAND &kp NUMBER_4>,
+                <&macro_press>;
+
+            label = "SC_MAC_PART";
+        };
+
+        bt_mac_work: bt_mac_wolrk {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 3 &to 1>;
+            label = "BT_MAC_WOLRK";
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
