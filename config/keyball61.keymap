@@ -75,7 +75,7 @@
         bt_mac_lap: bt_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2 &to 1>;
+            bindings = <&bt BT_SEL 2 &to 2>;
             label = "BT_MAC";
         };
 
@@ -123,7 +123,7 @@
         bt_mac_work: bt_mac_wolrk {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 3 &to 1>;
+            bindings = <&bt BT_SEL 3 &to 2>;
             label = "BT_MAC_WOLRK";
         };
     };
@@ -132,17 +132,28 @@
         compatible = "zmk,keymap";
 
         win_layer {
-            label = "QWRT";
+            label = "QWRT_w";
             bindings = <
 &kp ESC          &kp N1         &kp N2            &kp N3              &kp N4            &kp N5                                   &kp N6           &kp N7             &kp N8               &kp N9             &kp N0                 &kp BSPC
 &kp KP_PLUS      &kp Q          &kp W             &kp E               &kp R             &kp T                                    &kp Y            &kp U              &kp I                &kp O              &kp TILDE              &kp PIPE
 &gresc           &HM_L LCTRL A  &HM_L LEFT_ALT S  &HM_L LEFT_SHIFT D  &HM_L LEFT_WIN F  &kp G                                    &kp H            &HM_R RIGHT_WIN J  &HM_R RIGHT_SHIFT K  &HM_R RIGHT_ALT L  &HM_R RIGHT_CONTROL P  &kp EQUAL
 &kp KP_SUBTRACT  &kp Z          &kp X             &kp C               &kp V             &kp B        &kp PAGE_DOWN  &kp PAGE_UP  &kp N            &kp M              &kp COMMA            &kp DOT            &kp FSLH               &kp UNDER
-&none            &kp LCTRL      &kp LEFT_ALT      &kp LEFT_WIN        &mo 7             &lt 5 SPACE  &mo 6          &kp ENTER    &lt 2 BACKSPACE                                                             &kp RIGHT_ALT          &kp DELETE
+&none            &kp LCTRL      &kp LEFT_ALT      &kp LEFT_WIN        &mo 7             &lt 5 SPACE  &mo 6          &kp ENTER    &lt 3 BACKSPACE                                                             &kp RIGHT_ALT          &kp DELETE
             >;
         };
 
         mac_layer {
+            label = "QWRT_m";
+            bindings = <
+&kp ESC          &kp N1            &kp N2            &kp N3              &kp N4         &kp N5                                   &kp N6           &kp N7         &kp N8               &kp N9             &kp N0             &kp BSPC
+&kp KP_PLUS      &kp Q             &kp W             &kp E               &kp R          &kp T                                    &kp Y            &kp U          &kp I                &kp O              &kp TILDE          &kp PIPE
+&gresc           &HM_L LEFT_GUI A  &HM_L LEFT_ALT S  &HM_L LEFT_SHIFT D  &HM_L LCTRL F  &kp G                                    &kp H            &HM_R RCTRL J  &HM_R RIGHT_SHIFT K  &HM_R RIGHT_ALT L  &HM_R RIGHT_GUI P  &kp EQUAL
+&kp KP_SUBTRACT  &kp Z             &kp X             &kp C               &kp V          &kp B        &kp PAGE_DOWN  &kp PAGE_UP  &kp N            &kp M          &kp COMMA            &kp DOT            &kp FSLH           &kp UNDER
+&none            &kp LCTRL         &kp LEFT_ALT      &kp LEFT_WIN        &mo 7          &lt 5 SPACE  &mo 6          &kp ENTER    &lt 3 BACKSPACE                                                         &kp RIGHT_ALT      &kp DELETE
+            >;
+        };
+
+        right_layer {
             label = "NUM";
             bindings = <
 &trans  &kp N1    &kp N2    &kp N3  &kp N4     &kp N5                  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &trans
@@ -164,7 +175,7 @@
             >;
         };
 
-        right_layer {
+        tri_layer {
             label = "FUN";
             bindings = <
 &trans  &trans  &trans   &trans   &trans   &trans                  &trans  &trans  &trans  &trans  &trans  &trans
@@ -175,16 +186,6 @@
             >;
         };
 
-        tri_layer {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans                          &trans  &trans
-            >;
-        };
-
         mouse_layer {
             label = "MOUSE";
             bindings = <
@@ -192,7 +193,7 @@
 &trans  &trans    &trans    &trans  &trans     &trans                  &trans         &trans     &trans  &trans     &trans     &trans
 &trans  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &trans                  &kp PAGE_UP    &mkp LCLK  &mo 6   &mkp RCLK  &mkp MCLK  &trans
 &trans  &trans    &trans    &trans  &trans     &trans  &trans  &trans  &kp PAGE_DOWN  &trans     &trans  &trans     &trans     &trans
-&trans  &trans    &trans    &trans  &trans     &trans  &trans  &trans  &mo 3                                        &trans     &trans
+&trans  &trans    &trans    &trans  &trans     &trans  &trans  &trans  &mo 4                                        &trans     &trans
             >;
         };
 
@@ -223,7 +224,7 @@
         compatible = "zmk,conditional-layers";
 
         tri_layer {
-            if-layers = <2 3>;
+            if-layers = <3 4>;
             then-layer = <5>;
         };
     };
